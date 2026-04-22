@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wechat-cli-webui</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="command-rail" aria-label="命令导航">
+      <div class="brand-block">
+        <div class="brand-mark">W</div>
+        <div>
+          <h1>wechat-cli-webui</h1>
+          <span id="healthText">检查中</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item" data-view="sessions">会话</button>
+        <button class="nav-item" data-view="history">聊天记录</button>
+        <button class="nav-item" data-view="search">搜索</button>
+        <button class="nav-item" data-view="contacts">联系人</button>
+        <button class="nav-item" data-view="groups">群成员</button>
+        <button class="nav-item" data-view="stats">统计</button>
+        <button class="nav-item" data-view="favorites">收藏</button>
+        <button class="nav-item" data-view="unread">未读/新增</button>
+        <button class="nav-item" data-view="export">导出</button>
+      </nav>
+
+      <div class="rail-actions">
+        <a href="/api-docs" target="_blank" rel="noreferrer">API 文档</a>
+        <button id="refreshHealth" type="button">刷新状态</button>
+      </div>
+    </aside>
+
+    <main class="workbench">
+      <section class="hero-strip" aria-label="状态">
+        <div>
+          <p class="eyebrow">Local WeChat Data API</p>
+          <h2 id="viewTitle">最近会话</h2>
+        </div>
+        <div class="status-grid">
+          <div>
+            <span>CLI</span>
+            <strong id="cliVersion">-</strong>
+          </div>
+          <div>
+            <span>密钥</span>
+            <strong id="keysStatus">-</strong>
+          </div>
+          <div>
+            <span>鉴权</span>
+            <strong id="authStatus">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-layout">
+        <form id="commandForm" class="tool-panel" autocomplete="off"></form>
+        <section class="result-panel" aria-live="polite">
+          <div class="result-toolbar">
+            <div>
+              <span class="result-label">结果</span>
+              <strong id="resultState">等待执行</strong>
+            </div>
+            <div class="result-actions">
+              <button id="copyResult" type="button" title="复制结果">复制</button>
+              <button id="clearResult" type="button" title="清空结果">清空</button>
+            </div>
+          </div>
+          <pre id="resultOutput">{}</pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

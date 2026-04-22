@@ -1,0 +1,24 @@
+{
+  "name": "wechat-cli-webui",
+  "version": "0.1.0",
+  "description": "本地 wechat-cli HTTP API 与 WebUI 封装",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node --watch src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "wechat",
+    "wechat-cli",
+    "webui",
+    "api"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "express": "^4.19.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {}
+}
